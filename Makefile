@@ -7,21 +7,25 @@ OBJ = $(MAIN).o HStack.o
 $(MAIN).exe: $(OBJ)
 	$(CXX) $(CPPFLAGS) $(OBJ) -o $(MAIN).exe
 
-$%.o: $%.cpp
+CXX = g++
+CPPFLAGS = -Wall -ggdb
 
-#$(MAIN).o: $(MAIN).cpp
-#	$(CXX) $(CPPFLAGS) -c $(MAIN).cpp
+MAIN = test
+OBJ = $(MAIN).o HStack.o
 
-#HStack.o: HStack.cpp
-#	$(CXX) $(CPPFLAGS) -c HStack.cpp
+$(MAIN).exe: $(OBJ)
+	$(CXX) $(CPPFLAGS) $(OBJ) -o $(MAIN).exe
 
-$(OBJ):HStack.hpp
+%.o: %.cpp
+
+$(OBJ): HStack.hpp
 
 run:
 	./$(MAIN).exe
-
 clean:
-	RM *.o *.exe
-all: $(MAIN).exe run clean
+	rm -f *.o *.exe
 
-PHONY: all clean
+all: $(MAIN).exe run
+
+.PHONY: all clean run
+
