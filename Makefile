@@ -9,11 +9,6 @@ $(MAIN).exe: $(OBJ)
 
 $%.o: $%.cpp
 
-#$(MAIN).o: $(MAIN).cpp
-#	$(CXX) $(CPPFLAGS) -c $(MAIN).cpp
-
-#HStack.o: HStack.cpp
-#	$(CXX) $(CPPFLAGS) -c HStack.cpp
 
 $(OBJ):HStack.hpp
 
